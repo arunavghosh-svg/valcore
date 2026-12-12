@@ -1,14 +1,12 @@
 {
-  // Opens VALCORE in GitHub Codespaces (or VS Code Dev Containers) and starts the
-  // full stack with Docker Compose. The app is then at the forwarded port 3000.
+  // Opens VALCORE in GitHub Codespaces and starts the full stack with Docker Compose.
+  // Uses GitHub's standard Codespaces image, which already includes Docker.
+  // The web app is then on forwarded port 3000.
   "name": "VALCORE",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
-  },
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
   "hostRequirements": { "cpus": 4, "memory": "8gb" },
   "postCreateCommand": "test -f .env || cp .env.example .env",
-  "postStartCommand": "docker compose up -d --build",
+  "postStartCommand": "bash -c 'for i in $(seq 1 60); do docker info >/dev/null 2>&1 && break; sleep 2; done; docker compose up -d --build'",
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": { "label": "VALCORE web app", "onAutoForward": "openBrowser" },
